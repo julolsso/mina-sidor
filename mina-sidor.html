@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mina sidor – Ansökan om ersättning</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #1b1e23;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #116a3e;
+      color: white;
+      padding: 0 2rem;
+      height: 5.688rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 2rem;
+      height: 2rem;
+      background: white;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #116a3e;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.05em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-search {
+      display: flex;
+      align-items: stretch;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .header-search input {
+      border: none;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.875rem;
+      width: 160px;
+      outline: none;
+      color: #1b1e23;
+    }
+
+    .header-search button {
+      background: #1b74bf;
+      color: white;
+      border: none;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.875rem;
+      cursor: default;
+      font-weight: bold;
+    }
+
+    .header-nav-btn {
+      color: white;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 0.3rem 0.85rem;
+      border-radius: 2px;
+      font-size: 0.875rem;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb {
+      background: #f4f4f4;
+      padding: 0.55rem 2rem;
+      font-size: 0.825rem;
+      color: #555;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .breadcrumb a {
+      color: #1b1e23;
+      text-decoration: none;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── Page title ── */
+    .page-title-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-icon {
+      width: 3.25rem;
+      height: 3.25rem;
+      background: #c8e6c9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: bold;
+    }
+
+    /* ── Ingress ── */
+    .ingress-box {
+      margin-bottom: 1.75rem;
+    }
+
+    .ingress-box h2 {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+    }
+
+    .ingress-box p {
+      color: #1b1e23;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #f2ede8;
+      border: 1px solid #d5cdc5;
+      border-radius: 2px;
+      padding: 1.5rem 1.75rem 0;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .card-heading {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .card-hint {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 0.875rem;
+      margin-bottom: 0.3rem;
+    }
+
+    label .hint {
+      font-weight: normal;
+      color: #666;
+      font-size: 0.8rem;
+      margin-left: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #767676;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: white;
+      color: #1b1e23;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #1b74bf;
+      outline-offset: 1px;
+      border-color: #1b74bf;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Read-only display in card 1 */
+    .display-info {
+      margin-bottom: 1rem;
+    }
+
+    .display-name {
+      font-size: 0.95rem;
+      color: #1b1e23;
+      margin-bottom: 0.15rem;
+    }
+
+    .display-pnr {
+      font-size: 0.95rem;
+      color: #1b1e23;
+      margin-bottom: 0.25rem;
+    }
+
+    .display-section {
+      margin-bottom: 1rem;
+    }
+
+    .display-label {
+      font-weight: bold;
+      font-size: 0.875rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .display-value {
+      font-size: 0.875rem;
+      color: #1b1e23;
+    }
+
+    .display-missing {
+      font-size: 0.875rem;
+      color: #1b1e23;
+    }
+
+    .display-subtext {
+      font-size: 0.875rem;
+      color: #1b1e23;
+      margin-bottom: 0.25rem;
+    }
+
+    .konto-heading {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1rem;
+      height: 1rem;
+      background: #1b74bf;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: bold;
+      margin-left: 0.3rem;
+      vertical-align: middle;
+      cursor: default;
+    }
+
+    .fyll-i-area {
+      padding: 0.85rem 0;
+    }
+
+    .fyll-i-btn {
+      background: #1b74bf;
+      color: white;
+      border: none;
+      padding: 0.45rem 1.5rem;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Progress bar */
+    .card-progress {
+      height: 7px;
+      background: #d5cdc5;
+      margin: 1.25rem -1.75rem 0;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      background: #e8b83e;
+    }
+
+    /* ── Underskrift ── */
+    .underskrift {
+      background: white;
+      border: 1px solid #d5cdc5;
+      border-radius: 2px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .underskrift h2 {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: #1b1e23;
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      cursor: pointer;
+      accent-color: #1b74bf;
+    }
+
+    .submit-area {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    button[type="submit"] {
+      background: #1b74bf;
+      color: white;
+      border: none;
+      padding: 0.7rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button[type="submit"]:hover {
+      background: #155d9a;
+    }
+
+    button[type="submit"]:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    .cancel-link {
+      color: #1b1e23;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: default;
+    }
+
+    /* ── Status messages ── */
+    .status {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .status.loading {
+      display: block;
+      background: #e8f0f7;
+      border-left: 4px solid #1b74bf;
+      color: #1b1e23;
+    }
+
+    .status.success {
+      display: block;
+      background: #eaf6ea;
+      border-left: 4px solid #2e7d32;
+      color: #2e7d32;
+    }
+
+    .status.error {
+      display: block;
+      background: #fdecea;
+      border-left: 4px solid #c62828;
+      color: #c62828;
+    }
+
+    .status ol {
+      margin-top: 0.5rem;
+      padding-left: 1.25rem;
+    }
+
+    .status li {
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="header-logo" href="#">
+    Rimfrost Demoapp
+  </a>
+  <div class="header-right">
+    <div class="header-search">
+      <input type="text" placeholder="Sök här" />
+      <button>Sök</button>
+    </div>
+    <button class="header-nav-btn">👤 Logga ut</button>
+    <button class="header-nav-btn">&#9776; Meny</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Hem</a> / <a href="#">Mina sidor</a> / <a href="#">Alla e-tjänster</a> / Ansökan om ersättning
+</div>
+
+<main>
+  <div class="page-title-area">
+    <h1>Ansökan om ersättning</h1>
+  </div>
+
+  <div class="ingress-box">
+    <h2>Ha gott om tid för att fylla i ansökan</h2>
+    <p>I den här ansökan kan du behöva fylla i uppgifter om period och typ av ersättning. Tyvärr går det inte att spara och fortsätta vid ett senare tillfälle.</p>
+  </div>
+
+  <form id="ansokan-form">
+
+    <!-- Step 1: Mina uppgifter (read-only display) -->
+    <!-- Hidden inputs so JS success message can read them -->
+    <input type="hidden" id="fornamn" value="Lisa" />
+    <input type="hidden" id="efternamn" value="Tass" />
+    <input type="hidden" id="personnummer" value="19900101-9999 " />
+
+    <div class="card">
+      <div class="card-heading">1. Mina uppgifter</div>
+      <p class="card-hint">Kontrollera de uppgifter som vi har om dig.</p>
+
+      <div class="display-info">
+        <p class="display-name">Lisa Tass</p>
+        <p class="display-pnr">19900101-9999</p>
+      </div>
+
+      <div class="display-section">
+        <p class="display-label">Adress <span class="info-icon">ℹ</span></p>
+        <p class="display-value">SKOLVÄGEN 4</p>
+        <p class="display-value">123 45 STOCKHOLM</p>
+      </div>
+
+      <div class="display-section">
+        <p class="display-label">Telefonnummer 1</p>
+        <p class="display-missing">Uppgifter saknas</p>
+      </div>
+
+      <div class="display-section">
+        <p class="display-label konto-heading">Konto för utbetalning</p>
+        <p class="display-subtext">Alla utbetalningar från Försäkringskassan betalas ut till det här kontot.</p>
+        <p class="display-missing">Uppgifter saknas</p>
+      </div>
+
+      <div class="card-progress"><div class="card-progress-fill" style="width:75%"></div></div>
+      <div class="fyll-i-area">
+        <button type="button" class="fyll-i-btn">Ändra mina uppgifter</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Period -->
+    <div class="card">
+      <div class="card-heading">2. Period</div>
+      <div class="row">
+        <div class="field">
+          <label for="fran-datum">Från datum</label>
+          <input type="date" id="fran-datum" required />
+        </div>
+        <div class="field">
+          <label for="till-datum">Till datum</label>
+          <input type="date" id="till-datum" required />
+        </div>
+      </div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Step 3: Ersättning -->
+    <div class="card">
+      <div class="card-heading">3. Ersättning</div>
+      <div class="field">
+        <label for="ersattningstyp">Typ av ersättning</label>
+        <select id="ersattningstyp">
+          <option value="SJUKPENNING">Sjukpenning</option>
+          <option value="VARD_AV_BARN">Vård av barn</option>
+          <option value="VARD_AV_HUSDJUR">Vård av husdjur</option>
+          <option value="REHABILITERING">Rehabilitering</option>
+        </select>
+      </div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Underskrift -->
+    <div class="underskrift">
+      <h2>Underskrift</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="underskrift" required />
+        Jag intygar på heder och samvete att de uppgifter jag lämnar är riktiga och fullständiga. Jag vet att jag kan få betala tillbaka felaktigt utbetald ersättning. Jag vet att jag kan göra mig skyldig till brott om jag lämnar oriktiga eller ofullständiga uppgifter, eller inte meddelar Försäkringskassan när uppgifterna ändras.
+      </label>
+      <div class="submit-area">
+        <button type="submit" id="submit-btn">Signera</button>
+        <a class="cancel-link" href="#">Avbryt</a>
+      </div>
+    </div>
+
+    <div class="status" id="status-box"></div>
+
+  </form>
+</main>
+
+<script>
+  const HANDLAGGNING_URL = 'http://localhost:9001';
+
+  // Fixed IDs matching populate_oul.sh
+  const ERBJUDANDE_ID   = '43da1371-ad39-407f-adde-c332ef7d3662';
+  const YRKANDE_ROLL_ID = '7ed1ee53-e53c-4303-b699-ab633eb1339a';
+  const INDIVID_ID      = '00000000-0000-0000-0000-199901019999'; // Lisa Tass
+
+  function uuid() {
+    return crypto.randomUUID();
+  }
+
+  function toIso(dateStr) {
+    return new Date(dateStr).toISOString();
+  }
+
+  function setStatus(type, html) {
+    const box = document.getElementById('status-box');
+    box.className = 'status ' + type;
+    box.innerHTML = html;
+  }
+
+  document.getElementById('ansokan-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const personnummer = document.getElementById('personnummer').value.trim();
+    const franDatum    = document.getElementById('fran-datum').value;
+    const tillDatum    = document.getElementById('till-datum').value;
+    const fornamn      = document.getElementById('fornamn').value.trim();
+    const efternamn    = document.getElementById('efternamn').value.trim();
+
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.disabled = true;
+    setStatus('loading', '⏳ Skickar in ansökan...');
+
+    try {
+      // Step 1: POST /yrkande
+      setStatus('loading', '⏳ Steg 1 av 2 – Skapar ärende...');
+
+      const yrkandePayload = {
+        erbjudandeId: ERBJUDANDE_ID,
+        yrkandeFrom: toIso(franDatum),
+        yrkandeTom: toIso(tillDatum),
+        individYrkandeRoller: [
+          {
+            individId: INDIVID_ID,
+            yrkandeRollId: YRKANDE_ROLL_ID,
+          }
+        ],
+        produceradeResultat: [
+          {
+            id: uuid(),
+            version: 1,
+            from: toIso(franDatum),
+            tom: toIso(tillDatum),
+            yrkandestatus: 'YRKAT',
+            typ: 'ERSATTNING',
+            data: JSON.stringify({
+              ersattningstyp: 'Sjukpenning',
+              omfattningProcent: 100,
+              belopp: 850 * Math.max(1, Math.round((new Date(tillDatum) - new Date(franDatum)) / 86400000)),
+              berakningsgrund: 28500,
+            }),
+          }
+        ],
+      };
+
+      const yrkandeRes = await fetch(`${HANDLAGGNING_URL}/yrkande`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'accept': 'application/json' },
+        body: JSON.stringify(yrkandePayload),
+      });
+
+      if (!yrkandeRes.ok) {
+        throw new Error(`/yrkande misslyckades: HTTP ${yrkandeRes.status}`);
+      }
+
+      const yrkandeData = await yrkandeRes.json();
+      const yrkandeId = yrkandeData?.yrkande?.id;
+
+      if (!yrkandeId) {
+        throw new Error('Kunde inte hämta yrkandeId från svaret.');
+      }
+
+      // Step 2: POST /handlaggning
+      setStatus('loading', '⏳ Steg 2 av 2 – Startar handläggning...');
+
+      const handlaggningPayload = {
+        yrkandeId: yrkandeId,
+        handlaggningspecifikationId: uuid(),
+      };
+
+      const handlaggningRes = await fetch(`${HANDLAGGNING_URL}/handlaggning`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'accept': 'application/json' },
+        body: JSON.stringify(handlaggningPayload),
+      });
+
+      if (!handlaggningRes.ok) {
+        throw new Error(`/handlaggning misslyckades: HTTP ${handlaggningRes.status}`);
+      }
+
+      setStatus('success', `
+        <strong>✅ Ansökan inskickad!</strong>
+        <ol>
+          <li>Ärende skapat för <strong>${fornamn} ${efternamn}</strong> (${personnummer})</li>
+          <li>Handläggning startad – uppgift tillgänglig för handläggare</li>
+        </ol>
+      `);
+
+      e.target.reset();
+    } catch (err) {
+      setStatus('error', `<strong>❌ Något gick fel</strong><br/>${err.message}`);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
